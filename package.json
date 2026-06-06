@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node retell.js simulate",
+    "flow": "node retell.js flow",
     "call": "node retell.js call",
     "phone": "node retell.js phone"
   },

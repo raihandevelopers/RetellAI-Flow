@@ -96,8 +96,26 @@ function signPayload(rawBody) {
   return Retell.sign(rawBody, RETELL_API_KEY);
 }
 
+const CALL_FLOW = `
+Fixerr E2E flow:
+  1. Greet
+  2. caller_lookup(phone) → property + role
+  3. Confirm property with caller
+  4. Ask issue + category + urgency + name
+  5. create_ticket → read reference
+  6. Anything else? → thank you → end_call
+
+See FLOW.md + agent-prompt.txt for full setup.
+`;
+
+async function runFlow() {
+  console.log(CALL_FLOW);
+  console.log("Agent prompt: agent-prompt.txt (paste into Retell dashboard)\n");
+}
+
 async function runSimulate() {
   console.log("\n⚠️  Simulation only — no call placed. Use: npm run call\n");
+  console.log(CALL_FLOW);
   console.log("Test caller:", TEST_PHONE);
   console.log("\nSchemas:", JSON.stringify({ caller_lookup: CALLER_LOOKUP_SCHEMA, create_ticket: CREATE_TICKET_SCHEMA }, null, 2));
 
@@ -228,6 +246,7 @@ const cmd = process.argv[2] ?? "simulate";
 const handlers = {
   simulate: runSimulate,
   test: runSimulate,
+  flow: runFlow,
   call: runWebCall,
   web: runWebCall,
   phone: runPhoneCall,
@@ -235,7 +254,7 @@ const handlers = {
 
 const handler = handlers[cmd];
 if (!handler) {
-  console.error("Usage: node retell.js [simulate|call|phone]");
+  console.error("Usage: node retell.js [simulate|flow|call|phone]");
   process.exit(1);
 }
 
