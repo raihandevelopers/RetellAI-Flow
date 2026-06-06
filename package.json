@@ -1,0 +1,15 @@
+{
+  "name": "retell-voice-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node retell.js simulate",
+    "call": "node retell.js call",
+    "phone": "node retell.js phone"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "retell-sdk": "^4.39.0"
+  }
+}
